@@ -1,0 +1,1001 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VietNam Culinary Group - Tập Đoàn Phát Triển Ẩm Thực Việt Nam</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #c5192d;
+            --secondary-color: #f4a261;
+            --accent-color: #2a9d8f;
+            --dark-color: #264653;
+            --light-color: #f8f5f0;
+            --text-dark: #333;
+            --text-light: #666;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 6px 15px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: #fff;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+            height: 60px;
+            width: auto;
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .logo-text span {
+            color: var(--secondary-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            font-size: 1.05rem;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        nav ul li a:hover, 
+        nav ul li a.active {
+            color: var(--primary-color);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover::after,
+        nav ul li a.active::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6)), url('https://kyyeusaigon.vn/wp-content/uploads/2020/04/chup-anh-ky-yeu-concept-chat-tu-tu-tphcm-11.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding-top: 50px;
+        }
+        
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            color: white;
+            animation: fadeInDown 1s ease;
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease 0.3s;
+            animation-fill-mode: both;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            border: 2px solid var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: fadeInUp 1s ease 0.6s;
+            animation-fill-mode: both;
+        }
+        
+        .btn:hover {
+            background: transparent;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid white;
+            margin-left: 15px;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary-color);
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.8rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 3px;
+            background: var(--secondary-color);
+            border-radius: 3px;
+        }
+        
+        .section-title p {
+            color: var(--text-light);
+            margin-top: 20px;
+            font-size: 1.15rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h3 {
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+        
+        .about-stats {
+            display: flex;
+            margin-top: 30px;
+        }
+        
+        .stat-item {
+            margin-right: 30px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: block;
+        }
+        
+        .stat-text {
+            font-weight: 500;
+            color: var(--text-light);
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow-hover);
+            position: relative;
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Services Section */
+        .services {
+            background-color: var(--light-color);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .service-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .service-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .service-card:hover .service-img img {
+            transform: scale(1.1);
+        }
+        
+        .service-content {
+            padding: 25px;
+        }
+        
+        .service-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .project-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        
+        .project-img {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .project-card:hover .project-img img {
+            transform: scale(1.1);
+        }
+        
+        .project-content {
+            padding: 25px;
+            background: white;
+        }
+        
+        .project-content h3 {
+            font-size: 1.7rem;
+            margin-bottom: 10px;
+        }
+        
+        .project-category {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 3px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            background: linear-gradient(rgba(38, 70, 83, 0.9), rgba(38, 70, 83, 0.9)), url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+        }
+        
+        .testimonials .section-title h2 {
+            color: white;
+        }
+        
+        .testimonials .section-title h2::after {
+            background: var(--secondary-color);
+        }
+        
+        .testimonials .section-title p {
+            color: rgba(255, 255, 255, 0.85);
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: left;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: var(--transition);
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            position: relative;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        .testimonial-text::before {
+            content: '"';
+            font-size: 4rem;
+            position: absolute;
+            top: -20px;
+            left: -15px;
+            color: rgba(255, 255, 255, 0.2);
+            font-family: Georgia, serif;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+            border: 2px solid var(--secondary-color);
+        }
+        
+        .author-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            color: var(--secondary-color);
+            font-weight: 500;
+        }
+        
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+        
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(197, 25, 45, 0.2);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+          
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 4rem;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .about-image {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 280px;
+                height: calc(100vh - 70px);
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                padding-top: 40px;
+                box-shadow: var(--shadow);
+                transition: var(--transition);
+                z-index: 999;
+            }
+            
+            nav ul.active {
+                right: 0;
+            }
+            
+            nav ul li {
+                margin: 15px 0;
+            }
+            
+            .hero h1 {
+                font-size: 3.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.3rem;
+            }
+            
+            .btn {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+            
+            .btn-secondary {
+                margin-left: 10px;
+            }
+            
+            section {
+                padding: 70px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2.4rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.15rem;
+            }
+            
+            .btn {
+                display: block;
+                width: 100%;
+                margin-bottom: 15px;
+            }
+            
+            .btn-secondary {
+                margin-left: 0;
+            }
+            
+            .contact-form {
+                padding: 25px;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-text">LOP12A11<span>- GIA DINH </span></div>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul>
+                    <li><a href="#home" class="active">Trang Chủ</a></li>
+                    <li><a href="#about">Giới Thiệu</a></li>
+                    <li><a href="#services">Lời Chúc</a></li>
+                    <li><a href="#projects">Kỷ Niệm</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1>KÍ ỨC KHÔNG THỂ QUÊN</h1>
+            <p>12A11 – nơi những ngày tháng cuối cùng của tuổi học trò trở thành ký ức không thể quên, với tiếng cười, giọt nước mắt và những ước mơ còn dang dở.</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Về Chúng Tôi</h2>
+                <p>12A11 – nơi chúng tôi đã cùng nhau tạo nên những ký ức khó quên của một thời thanh xuân không thể quay lại.</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Hành Trình Thanh Xuân Của 12A11</h3>
+                    <p>Lớp 12A11 là một tập thể gắn bó, nơi mỗi thành viên mang một cá tính riêng nhưng cùng chung một hành trình thanh xuân đáng nhớ.Ba năm học không chỉ có bài vở và áp lực thi cử, mà còn là những tiếng cười vô tư,những lần cùng nhau cố gắng, sẻ chia và trưởng thành.12A11 không chỉ là một lớp học, mà là một gia đình – nơi lưu giữ những ký ức không thể quên của tuổi học trò.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+  <section class="services" id="services">
+    <div class="container">
+        <div class="section-title">
+            <h2>Lời Chúc & Tâm Sự</h2>
+            <p>Gửi lại đây những lời chúc, lời nhắn yêu thương dành cho tập thể 12A11 💙</p>
+        </div>
+
+        <div class="contact-form">
+            <div class="form-group">
+                <label>Tên của bạn</label>
+                <input type="text" id="wishName" class="form-control" placeholder="Nhập tên...">
+            </div>
+
+            <div class="form-group">
+                <label>Lời nhắn</label>
+                <textarea id="wishMessage" class="form-control" placeholder="Nhập lời chúc cho 12A11..."></textarea>
+            </div>
+
+            <button class="btn" onclick="addWish()">Gửi lời chúc</button>
+        </div>
+
+        <div id="wishList" style="margin-top:40px;"></div>
+    </div>
+</section>
+
+    <!-- Projects Section -->
+   <section class="projects" id="projects">
+    <div class="container">
+        <div class="section-title">
+            <h2>Khoảnh Khắc Đáng Nhớ</h2>
+            <p>Đăng ảnh kỷ niệm và ghi lại cảm xúc của bạn cùng 12A11 📸</p>
+        </div>
+
+        <div class="contact-form">
+            <div class="form-group">
+                <label>Chọn ảnh</label>
+                <input type="file" id="memoryImage" class="form-control" accept="image/*">
+            </div>
+
+            <div class="form-group">
+                <label>Nội dung kỷ niệm</label>
+                <textarea id="memoryText" class="form-control" placeholder="Cảm xúc về bức ảnh này..."></textarea>
+            </div>
+
+            <button class="btn" onclick="addMemory()">Đăng kỷ niệm</button>
+        </div>
+
+        <div class="projects-grid" id="memoryList" style="margin-top:50px;"></div>
+    </div>
+</section>
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navMenu = document.querySelector('nav ul');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if(window.scrollY > 100) {
+                header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.15)';
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                header.style.boxShadow = 'var(--shadow)';
+                header.style.background = 'white';
+            }
+        });
+        
+        // Initialize with mobile menu closed
+        navMenu.classList.remove('active');
+    </script>
+    <script>
+const wishKey = "wishes_12A11";
+
+// Load lời chúc khi mở trang
+window.addEventListener("DOMContentLoaded", loadWishes);
+
+function loadWishes() {
+    const wishes = JSON.parse(localStorage.getItem(wishKey)) || [];
+    wishes.forEach(wish => renderWish(wish));
+}
+
+function addWish() {
+    const name = document.getElementById("wishName").value.trim();
+    const message = document.getElementById("wishMessage").value.trim();
+
+    if (!name || !message) {
+        alert("Vui lòng nhập đầy đủ thông tin!");
+        return;
+    }
+
+    const wish = {
+        id: Date.now(),
+        name,
+        message,
+        time: new Date().toLocaleString("vi-VN")
+    };
+
+    saveWish(wish);
+    renderWish(wish);
+
+    document.getElementById("wishName").value = "";
+    document.getElementById("wishMessage").value = "";
+}
+
+function saveWish(wish) {
+    const wishes = JSON.parse(localStorage.getItem(wishKey)) || [];
+    wishes.push(wish);
+    localStorage.setItem(wishKey, JSON.stringify(wishes));
+}
+
+function renderWish(wish) {
+    const wishItem = document.createElement("div");
+    wishItem.className = "testimonial-card";
+    wishItem.innerHTML = `
+        <p class="testimonial-text">${wish.message}</p>
+        <strong>- ${wish.name}</strong><br>
+        <small>🕒 ${wish.time}</small>
+        <br>
+        <button class="btn btn-secondary" style="margin-top:10px"
+            onclick="deleteWish(${wish.id}, this)">Xóa</button>
+    `;
+    document.getElementById("wishList").appendChild(wishItem);
+}
+
+function deleteWish(id, btn) {
+    let wishes = JSON.parse(localStorage.getItem(wishKey)) || [];
+    wishes = wishes.filter(w => w.id !== id);
+    localStorage.setItem(wishKey, JSON.stringify(wishes));
+    btn.parentElement.remove();
+}
+</script>
+ <script>
+const memoryKey = "memories_12A11";
+
+// Load kỷ niệm khi mở trang
+window.addEventListener("DOMContentLoaded", loadMemories);
+
+function loadMemories() {
+    const memories = JSON.parse(localStorage.getItem(memoryKey)) || [];
+    memories.forEach(memory => renderMemory(memory));
+}
+
+function addMemory() {
+    const imageInput = document.getElementById("memoryImage");
+    const text = document.getElementById("memoryText").value.trim();
+
+    if (!imageInput.files[0] || !text) {
+        alert("Vui lòng chọn ảnh và nhập nội dung!");
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function (e) {
+        const memory = {
+            id: Date.now(),
+            image: e.target.result,
+            text,
+            time: new Date().toLocaleString("vi-VN")
+        };
+
+        saveMemory(memory);
+        renderMemory(memory);
+    };
+
+    reader.readAsDataURL(imageInput.files[0]);
+
+    imageInput.value = "";
+    document.getElementById("memoryText").value = "";
+}
+
+function saveMemory(memory) {
+    const memories = JSON.parse(localStorage.getItem(memoryKey)) || [];
+    memories.push(memory);
+    localStorage.setItem(memoryKey, JSON.stringify(memories));
+}
+
+function renderMemory(memory) {
+    const memoryItem = document.createElement("div");
+    memoryItem.className = "project-card";
+
+    memoryItem.innerHTML = `
+        <div class="project-img">
+            <img src="${memory.image}">
+        </div>
+        <div class="project-content">
+            <p>${memory.text}</p>
+            <small>🕒 ${memory.time}</small><br>
+            <button class="btn btn-secondary" style="margin-top:10px"
+                onclick="deleteMemory(${memory.id}, this)">Xóa kỷ niệm</button>
+        </div>
+    `;
+
+    document.getElementById("memoryList").appendChild(memoryItem);
+}
+
+function deleteMemory(id, btn) {
+    let memories = JSON.parse(localStorage.getItem(memoryKey)) || [];
+    memories = memories.filter(m => m.id !== id);
+    localStorage.setItem(memoryKey, JSON.stringify(memories));
+    btn.closest(".project-card").remove();
+}
+</script>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+    apiKey: "AIzaSyAcYBehfbv2NI_6hCNd3CjbG_tBmOX7OKM",
+  authDomain: "ky-yeu-12a11.firebaseapp.com",
+  projectId: "ky-yeu-12a11",
+  storageBucket: "ky-yeu-12a11.firebasestorage.app",
+  messagingSenderId: "831656306381",
+  appId: "1:831656306381:web:087e07ae3a4182a9bf2b84"
+}
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+const storage = firebase.storage();
+</script>
+</body>
+</html>
